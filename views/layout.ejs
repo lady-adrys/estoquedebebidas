@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Sistema de Gerenciamento</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">Sistema MVC</h1>
+                <nav class="nav">
+                    <a href="/">Home</a>
+                    <a href="/products">Produtos</a>
+                    <a href="/users">Usuários</a>
+                    <% if (userType === 'Administrador') { %>
+                        <a href="/admin">Admin</a>
+                    <% } %>
+                    <% if (currentUser) { %>
+                        <span class="user-info"><%= currentUser %></span>
+                        <a href="/auth/logout" class="btn-logout">Sair</a>
+                    <% } else { %>
+                        <a href="/auth/login" class="btn-primary">Login</a>
+                    <% } %>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <%- body %>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Sistema de Gerenciamento MVC - Node.js + Express</p>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

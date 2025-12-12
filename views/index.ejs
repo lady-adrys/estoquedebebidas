@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">Sistema MVC</h1>
+                <nav class="nav">
+                    <a href="/">Home</a>
+                    <a href="/products">Produtos</a>
+                    <a href="/users">Usuários</a>
+                    <% if (userType === 'Administrador') { %>
+                        <a href="/admin">Admin</a>
+                    <% } %>
+                    <% if (currentUser) { %>
+                        <span class="user-info">👤 <%= currentUser %></span>
+                        <a href="/auth/logout" class="btn-logout">Sair</a>
+                    <% } else { %>
+                        <a href="/auth/login" class="btn-primary">Login</a>
+                    <% } %>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="hero">
+            <div class="container">
+                <h1 class="hero-title">Sistema de Gerenciamento</h1>
+                <p class="hero-subtitle">Plataforma completa com arquitetura MVC utilizando POO</p>
+                <div class="hero-buttons">
+                    <% if (currentUser) { %>
+                        <a href="/products" class="btn btn-primary">Ver Produtos</a>
+                        <a href="/users" class="btn btn-secondary">Ver Usuários</a>
+                    <% } else { %>
+                        <a href="/auth/login" class="btn btn-primary">Fazer Login</a>
+                        <a href="/users/register" class="btn btn-secondary">Cadastrar-se</a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>Gestão de Usuários</h3>
+                    <p>Sistema completo com clientes, funcionários e administradores</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>Controle de Estoque</h3>
+                    <p>Gerencie produtos com facilidade e segurança</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>Sistema Seguro</h3>
+                    <p>Controle de acesso baseado em perfis de usuário</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Sistema de Gerenciamento MVC - Node.js + Express</p>
+        </div>
+    </footer>
+</body>
+</html>

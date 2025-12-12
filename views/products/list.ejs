@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">📦 Sistema MVC</h1>
+                <nav class="nav">
+                    <a href="/">Home</a>
+                    <a href="/products">Produtos</a>
+                    <a href="/users">Usuários</a>
+                    <% if (userType === 'Administrador') { %>
+                        <a href="/admin">Admin</a>
+                    <% } %>
+                    <% if (currentUser) { %>
+                        <span class="user-info">👤 <%= currentUser %></span>
+                        <a href="/auth/logout" class="btn-logout">Sair</a>
+                    <% } %>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h2>📦 Produtos em Estoque</h2>
+                <% if (userType === 'Funcionário' || userType === 'Administrador') { %>
+                    <a href="/products/add" class="btn btn-primary">+ Adicionar Produto</a>
+                <% } %>
+            </div>
+
+            <div class="products-grid">
+                <% produtos.forEach(produto => { %>
+                    <div class="product-card">
+                        <div class="product-icon">🥤</div>
+                        <h3><%= produto.nome %></h3>
+                        <p class="product-category"><%= produto.categoria %></p>
+                        <div class="product-quantity">
+                            <span>Quantidade:</span>
+                            <strong><%= produto.quantidade %> unidades</strong>
+                        </div>
+                        <% if (userType === 'Funcionário' || userType === 'Administrador') { %>
+                            <button 
+                                onclick="removerProduto('<%= produto.nome %>')" 
+                                class="btn btn-danger btn-sm btn-block"
+                            >
+                                🗑️ Remover
+                            </button>
+                        <% } %>
+                    </div>
+                <% }); %>
+            </div>
+
+            <% if (produtos.length === 0) { %>
+                <div class="empty-state">
+                    <p>📭 Nenhum produto cadastrado no estoque.</p>
+                    <% if (userType === 'Funcionário' || userType === 'Administrador') { %>
+                        <a href="/products/add" class="btn btn-primary">Adicionar Primeiro Produto</a>
+                    <% } %>
+                </div>
+            <% } %>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Sistema de Gerenciamento MVC</p>
+        </div>
+    </footer>
+
+    <script>
+        async function removerProduto(nome) {
+            if (!confirm(`Deseja realmente remover o produto "${nome}"?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/products/remove/${encodeURIComponent(nome)}`, {
+                    method: 'DELETE'
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert('Produto removido com sucesso!');
+                    window.location.reload();
+                } else {
+                    alert('Erro ao remover produto: ' + data.message);
+                }
+            } catch (error) {
+                alert('Erro ao remover produto');
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>

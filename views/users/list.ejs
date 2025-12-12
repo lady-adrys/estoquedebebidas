@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">Sistema MVC</h1>
+                <nav class="nav">
+                    <a href="/">Home</a>
+                    <a href="/products">Produtos</a>
+                    <a href="/users">Usuários</a>
+                    <% if (userType === 'Administrador') { %>
+                        <a href="/admin">Admin</a>
+                    <% } %>
+                    <% if (currentUser) { %>
+                        <span class="user-info">👤 <%= currentUser %></span>
+                        <a href="/auth/logout" class="btn-logout">Sair</a>
+                    <% } %>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h2>👥 Lista de Usuários</h2>
+                <a href="/users/register" class="btn btn-primary">+ Novo Usuário</a>
+            </div>
+
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th>Telefone</th>
+                            <th>Data de Cadastro</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% usuarios.forEach(usuario => { %>
+                            <tr>
+                                <td>
+                                    <span class="badge badge-<%= usuario.tipo.toLowerCase() %>">
+                                        <%= usuario.tipo %>
+                                    </span>
+                                </td>
+                                <td><%= usuario.nome %></td>
+                                <td><%= usuario.email %></td>
+                                <td><%= usuario.telefone %></td>
+                                <td><%= new Date(usuario.dataDeCadastro).toLocaleDateString('pt-BR') %></td>
+                                <td>
+                                    <a href="/users/profile/<%= usuario.email %>" class="btn btn-sm btn-secondary">
+                                        Ver Perfil
+                                    </a>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Sistema de Gerenciamento MVC</p>
+        </div>
+    </footer>
+</body>
+</html>
