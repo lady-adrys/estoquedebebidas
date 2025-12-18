@@ -1,159 +1,82 @@
-# 📦 Sistema de Gerenciamento MVC
+# Sistema de Gerenciamento de Bebidas
 
-Sistema completo de gerenciamento desenvolvido em **Node.js** com **Express**, seguindo rigorosamente a arquitetura **MVC (Model-View-Controller)** e os princípios de **Programação Orientada a Objetos (POO)**.
+Sistema completo de gerenciamento de bebidas desenvolvido em Node.js com Express, implementando conceitos de Programação Orientada a Objetos (POO).
 
-## 🎯 Características
+## Conceitos de POO Implementados
 
-- ✅ Arquitetura MVC completa
-- ✅ Programação Orientada a Objetos (Abstração, Encapsulamento, Polimorfismo)
-- ✅ Sistema de autenticação simples
-- ✅ Gerenciamento de usuários (Cliente, Funcionário, Administrador)
-- ✅ Controle de estoque (CRUD de produtos)
-- ✅ Interface moderna e responsiva
-- ✅ Design minimalista com gradientes
+### 1. Abstração
+- **Classe Bebida**: Classe abstrata base que não pode ser instanciada diretamente
+- **Classe Usuario**: Classe abstrata para diferentes tipos de usuários
 
-## 📁 Estrutura do Projeto
+### 2. Encapsulamento
+- Propriedades privadas usando `#` (campos privados)
+- Getters e setters para controle de acesso
+- Validações nos setters
 
-\`\`\`
-sistema-gerenciamento-mvc/
-├── models/              # Classes e modelos de dados
-│   ├── Usuario.js       # Classes de usuário (abstração + polimorfismo)
-│   ├── Produto.js       # Classe de produto
-│   ├── Estoque.js       # Gerenciamento de estoque
-│   ├── ListaUsuarios.js # Gerenciamento de usuários
-│   └── Database.js      # Simulação de banco de dados
-├── views/               # Templates EJS
-│   ├── index.ejs        # Página inicial
-│   ├── auth/            # Autenticação
-│   ├── users/           # Usuários
-│   ├── products/        # Produtos
-│   └── admin/           # Painel administrativo
-├── controllers/         # Lógica de negócio
-│   ├── authController.js
-│   ├── userController.js
-│   ├── productController.js
-│   └── adminController.js
-├── routes/              # Definição de rotas
-│   ├── index.js
-│   ├── auth.js
-│   ├── users.js
-│   ├── products.js
-│   └── admin.js
-├── public/              # Arquivos estáticos
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── main.js
-├── server.js            # Servidor Express
-└── package.json         # Dependências
-\`\`\`
+### 3. Herança
+- **Bebidas**: Refrigerante, Suco, Cerveja e Água herdam de Bebida
+- **Usuários**: atendente e Administrador herdam de Usuario
 
-## 🚀 Como Executar
+### 4. Polimorfismo
+- Método `getDetalhes()` sobrescrito em cada tipo de bebida
+- Método `getPerfil()` personalizado para cada tipo de usuário
 
-### 1️⃣ Instalar Dependências
+## Estrutura do Projeto
 
-\`\`\`bash
+```
+├── models.js       - Classes de POO (Bebidas, Usuários, Estoque)
+├── controller.js   - Servidor Express e API REST
+├── views.js        - Interface HTML/CSS/JS
+└── package.json    - Dependências do projeto
+```
+
+## Como Executar
+
+1. Instale as dependências:
+```bash
 npm install
-\`\`\`
+```
 
-### 2️⃣ Iniciar o Servidor
-
-\`\`\`bash
+2. Inicie o servidor:
+```bash
 npm start
-\`\`\`
+```
 
-Ou para desenvolvimento com auto-reload:
-
-\`\`\`bash
-npm run dev
-\`\`\`
-
-### 3️⃣ Acessar o Sistema
-
-Abra seu navegador e acesse:
-
-\`\`\`
+3. Acesse no navegador:
+```
 http://localhost:3000
-\`\`\`
+```
 
-## 👤 Credenciais de Teste
+## Credenciais de Teste
 
-O sistema já vem com usuários pré-cadastrados:
+**Administrador:**
+- Email: admin@bebidas.com
+- Senha: admin123
 
-- **Administrador:** admin@sistema.com
-- **Funcionário:** maria@sistema.com
-- **Cliente:** joao@email.com
+**atendente:**
+- Email: joao@email.com
+- Senha: 123456
 
-## 📚 Conceitos de POO Implementados
+## Funcionalidades
 
-### 1. **Abstração**
-- Classe `Usuario` é abstrata e não pode ser instanciada diretamente
-- Generalização de comportamentos comuns
+### Para atendentes:
+- Visualizar catálogo de bebidas
+- Filtrar por categoria
+- Ver detalhes das bebidas
 
-### 2. **Encapsulamento**
-- Propriedades privadas usando `#`
-- Getters e setters para acesso controlado
-- Métodos públicos bem definidos
+### Para Administradores:
+- Todas as funcionalidades do atendente
+- Adicionar novas bebidas
+- Remover bebidas
+- Atualizar quantidade em estoque
+- Visualizar estatísticas do estoque
+- Ver valor total do inventário
 
-### 3. **Polimorfismo**
-- Método `visualizarPerfil()` sobrescrito em cada tipo de usuário
-- Comportamento específico para Cliente, Funcionário e Administrador
+## Tecnologias
 
-### 4. **Herança**
-- `Cliente` herda de `Usuario`
-- `Funcionario` herda de `Usuario`
-- `Administrador` herda de `Funcionario`
-
-## 🎨 Design
-
-Interface moderna com:
-- Gradientes suaves (roxo/azul)
-- Tipografia clean e legível
-- Botões arredondados
-- Layout 100% responsivo
-- Animações sutis
-
-## 🔐 Funcionalidades por Perfil
-
-### Cliente
-- ✅ Visualizar produtos
-- ✅ Ver perfil próprio
-
-### Funcionário
-- ✅ Todas as funcionalidades de Cliente
-- ✅ Adicionar produtos ao estoque
-- ✅ Remover produtos do estoque
-
-### Administrador
-- ✅ Todas as funcionalidades de Funcionário
-- ✅ Cadastrar novos usuários
-- ✅ Visualizar painel administrativo
-- ✅ Ver estatísticas do sistema
-
-## 🛠️ Tecnologias Utilizadas
-
-- **Node.js** - Runtime JavaScript
-- **Express** - Framework web
-- **EJS** - Template engine
-- **CSS3** - Estilização moderna
-- **JavaScript** - Interatividade
-
-## 📝 Rotas Principais
-
-- `/` - Página inicial
-- `/auth/login` - Login
-- `/users` - Lista de usuários
-- `/users/register` - Cadastro
-- `/products` - Lista de produtos
-- `/products/add` - Adicionar produto
-- `/admin` - Painel administrativo
-
-## 💡 Observações
-
-- Sistema usa cookies para gerenciar sessão simples
-- Não há persistência em banco de dados real (dados em memória)
-- Para produção, implemente autenticação robusta e banco de dados
-
----
-
-**Desenvolvido seguindo as melhores práticas de MVC e POO** 🚀
+- Node.js
+- Express
+- HTML5
+- CSS3
+- JavaScript ES6+
+- POO (Classes, Herança, Polimorfismo, Encapsulamento, Abstração)
